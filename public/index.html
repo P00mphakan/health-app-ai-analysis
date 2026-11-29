@@ -2,8 +2,8 @@
 <html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ATHLETE OS — Family Performance Hub (Production)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATHLETE OS — Family Performance Hub</title>
 
   <!-- Web Tab Icon (Favicon & Apple Touch Icon) -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -39,9 +39,16 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    :root {
+      --bg-canvas: #090c12;
+      --bg-surface: #111621;
+      --bg-elevated: #161d2b;
+      --border-hairline: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+    }
     html, body {
-      background-color: #070b14;
-      color: #f8fafc;
+      background-color: var(--bg-canvas);
+      color: #f1f5f9;
       font-family: 'Sarabun', 'Inter', sans-serif;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
@@ -50,26 +57,94 @@
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    .cyber-grid {
-      background-image:
-        linear-gradient(to right, rgba(30, 41, 59, 0.2) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 41, 59, 0.2) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
     .glass-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(10, 15, 29, 0.96) 100%);
-      border: 1px solid rgba(51, 65, 85, 0.52);
-      box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px -18px rgba(0, 0, 0, 0.75);
     }
     .glass-accent {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.06) 55%, rgba(15, 23, 42, 0.95) 100%);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-surface) 42%);
+      border: 1px solid rgba(16, 185, 129, 0.24);
     }
     .glass-workout-coach {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.09) 0%, rgba(15, 23, 42, 0.96) 65%);
-      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, var(--bg-surface) 42%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    /* Native Modal Dialog: scroll containment + refined backdrop (modern-web-guidance) */
+    dialog.native-modal {
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      max-width: min(34rem, calc(100vw - 2rem));
+      width: 100%;
+      max-height: calc(100dvh - 2rem);
+      overflow: visible;
+    }
+    dialog.native-modal:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.native-modal::backdrop {
+      background: rgba(4, 7, 13, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog.native-modal .modal-panel {
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* Accessible Focus Ring & Post-Interaction Form Validation (:user-invalid) */
+    :is(button, a, input, select, textarea):focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+    }
+    .athlete-field-input {
+      font-size: max(1rem, 1em);
+      min-height: 44px;
+    }
+    .athlete-field-error {
+      display: none;
+      color: #fda4af;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      line-height: 1.35;
+    }
+    .athlete-form :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: rgba(244, 63, 94, 0.75) !important;
+      background-color: rgba(244, 63, 94, 0.08) !important;
+    }
+    .athlete-form .field-group:has(:is(:user-invalid, .user-invalid-fallback)) .athlete-field-error {
+      display: block;
+    }
+    .athlete-form .slug-shell:has(:is(:user-invalid, .user-invalid-fallback)) {
+      border-color: rgba(244, 63, 94, 0.75) !important;
+      background-color: rgba(244, 63, 94, 0.08) !important;
+    }
+    .sex-radio-option:has(input:checked) {
+      background: rgba(248, 250, 252, 0.1);
+      border-color: rgba(248, 250, 252, 0.35);
+      color: #ffffff;
+    }
+    .sex-radio-option:has(input:focus-visible) {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
     }
 
     /* Liquid Wave & Scanline Animations for Body Battery SVG */
@@ -103,10 +178,10 @@
     }
 
     .tab-pane {
-      animation: fadeUp 0.2s ease-out;
+      animation: fadeUp 0.18s ease-out;
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -114,58 +189,58 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070b14; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: #090c12; }
+    ::-webkit-scrollbar-thumb { background: #232c3d; border-radius: 999px; }
   </style>
 </head>
-<body class="min-h-screen bg-[#070b14] text-slate-100 cyber-grid pb-24 lg:pb-12 selection:bg-emerald-500/30 selection:text-emerald-200">
-
-  <!-- Ambient Glow -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div id="bg-glow-1" class="absolute -top-36 -left-36 w-[440px] h-[440px] bg-emerald-500/10 rounded-full blur-[130px] transition-colors duration-700"></div>
-    <div id="bg-glow-2" class="absolute bottom-0 -right-32 w-[420px] h-[420px] bg-cyan-500/10 rounded-full blur-[130px] transition-colors duration-700"></div>
-  </div>
+<body class="min-h-screen bg-[#090c12] text-slate-100 pb-24 lg:pb-12 selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- ========================================================= -->
   <!-- TOP HEADER BAR                                            -->
   <!-- ========================================================= -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b14]/92 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090c12]/92 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
 
         <!-- Brand & Profile Switcher -->
         <div class="flex items-center gap-3 min-w-0 flex-1">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-            <i data-lucide="activity" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
-          </div>
-          <div class="hidden sm:block shrink-0">
-            <h1 class="font-display text-sm font-extrabold tracking-tight text-white leading-none">ATHLETE OS</h1>
-            <p class="text-[11px] text-cyan-400/90 mt-0.5">Family Performance Hub</p>
-          </div>
+          <button type="button" onclick="enterProfileHub()" class="flex items-center gap-2.5 text-left group shrink-0 rounded-xl pr-1 transition-opacity hover:opacity-90" title="กลับหน้าเลือกโปรไฟล์ทั้งหมด">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-950 flex items-center justify-center shrink-0">
+              <i data-lucide="activity" class="w-5 h-5 stroke-[2.4]"></i>
+            </div>
+            <div class="hidden sm:block shrink-0">
+              <span class="block font-display text-sm font-bold tracking-tight text-white leading-none">ATHLETE OS</span>
+              <span class="block text-[11px] text-slate-400 mt-0.5">Family Performance Hub</span>
+            </div>
+          </button>
 
-          <!-- Profile Switcher Dropdown -->
-          <div class="relative flex-1 sm:flex-none sm:w-64 min-w-[165px] max-w-xs ml-1">
-            <button id="profile-dropdown-btn" onclick="toggleProfileDropdown()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition-all text-left">
+          <!-- Profile Switcher Dropdown (shown when inside a profile) -->
+          <div id="top-profile-switcher" class="relative flex-1 sm:flex-none sm:w-64 min-w-[165px] max-w-xs ml-1 hidden">
+            <button type="button" id="profile-dropdown-btn" onclick="toggleProfileDropdown()" class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#111621] hover:bg-[#161d2b] border border-slate-800 transition-colors text-left">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div id="top-avatar" class="w-7 h-7 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0">?</div>
+                <div id="top-avatar" class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0">?</div>
                 <div class="min-w-0">
-                  <p id="top-name" class="text-xs font-bold text-white truncate">ยังไม่มีสมาชิก</p>
-                  <p id="top-meta" class="text-[10px] text-slate-400 truncate">เพิ่มสมาชิกเพื่อเริ่มต้น</p>
+                  <p id="top-name" class="text-xs font-bold text-white truncate">เลือกโปรไฟล์</p>
+                  <p id="top-meta" class="text-[10px] text-slate-400 truncate font-num">--</p>
                 </div>
               </div>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
             </button>
 
-            <div id="profile-dropdown-menu" class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-2 z-50">
+            <div id="profile-dropdown-menu" class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-[#111621] border border-slate-800 shadow-2xl p-2 z-50">
               <div class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>สมาชิกครอบครัว (2–10 คน)</span>
-                <span id="top-member-count" class="font-num text-emerald-400">0/10</span>
+                <span>โปรไฟล์ทั้งหมด</span>
+                <span id="top-member-count" class="font-num text-slate-300">0/10</span>
               </div>
               <div id="profile-dropdown-list" class="space-y-1 max-h-64 overflow-y-auto my-1"></div>
-              <div class="pt-1.5 mt-1 border-t border-slate-800">
-                <button onclick="toggleProfileDropdown(false); openAthleteModal();" class="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition-all">
+              <div class="pt-1.5 mt-1 border-t border-slate-800 space-y-1">
+                <button type="button" onclick="toggleProfileDropdown(false); enterProfileHub();" class="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-medium transition-colors">
+                  <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                  <span>หน้าเลือกโปรไฟล์ทั้งหมด</span>
+                </button>
+                <button type="button" onclick="toggleProfileDropdown(false); openAthleteModal();" class="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 text-xs font-bold transition-colors">
                   <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-                  <span>+ เพิ่มสมาชิกใหม่</span>
+                  <span>สร้างโปรไฟล์ใหม่</span>
                 </button>
               </div>
             </div>
@@ -174,45 +249,45 @@
 
         <!-- Global Right Controls -->
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="copyPersonalUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-cyan-300 transition-all active:scale-95" title="คัดลอกลิงก์ส่วนตัว (?u=slug)">
-            <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+          <button type="button" id="top-copy-link-btn" onclick="copyPersonalUrl()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#111621] hover:bg-[#161d2b] border border-slate-800 text-xs font-medium text-slate-200 transition-colors active:scale-95" title="คัดลอกลิงก์ส่วนตัว (?u=slug)">
+            <i data-lucide="link-2" class="w-3.5 h-3.5 text-slate-400"></i>
             <span class="hidden md:inline">คัดลอกลิงก์ส่วนตัว</span>
           </button>
 
-          <button onclick="refreshBackendSync()" id="sb-status-btn" class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-400 transition-all active:scale-95" title="กำลังตรวจสอบสถานะระบบ..." aria-label="สถานะการเชื่อมต่อ Backend">
+          <button type="button" onclick="refreshBackendSync()" id="sb-status-btn" class="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#111621] hover:bg-[#161d2b] border border-slate-800 text-slate-400 transition-colors active:scale-95" title="กำลังตรวจสอบสถานะระบบ..." aria-label="สถานะการเชื่อมต่อ Backend">
             <i id="sb-status-icon" data-lucide="database" class="w-4 h-4"></i>
-            <span id="sb-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-2 ring-[#070b14]"></span>
+            <span id="sb-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-2 ring-[#090c12]"></span>
           </button>
         </div>
       </div>
 
-      <!-- Desktop 4-Tab Navigation -->
-      <div class="hidden lg:flex items-center justify-between mt-3 pt-3 border-t border-slate-800/70">
-        <nav class="flex items-center gap-1.5">
-          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all">
+      <!-- Desktop 4-Tab Navigation (hidden on Profile Hub) -->
+      <div id="desktop-tab-bar" class="hidden lg:flex items-center justify-between mt-3 pt-3 border-t border-slate-800/70">
+        <nav class="flex items-center gap-1">
+          <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors">
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span>แดชบอร์ด (Dashboard)</span>
+            <span>แดชบอร์ด</span>
           </button>
-          <button onclick="switchTab('workouts')" data-tab="workouts" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all">
+          <button type="button" onclick="switchTab('workouts')" data-tab="workouts" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors">
             <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-            <span>บันทึก &amp; วิเคราะห์ Workout</span>
+            <span>บันทึก &amp; วิเคราะห์</span>
           </button>
-          <button onclick="switchTab('import')" data-tab="import" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all">
+          <button type="button" onclick="switchTab('import')" data-tab="import" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors">
             <i data-lucide="upload-cloud" class="w-4 h-4"></i>
             <span>นำเข้าข้อมูล (Zepp)</span>
           </button>
-          <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all">
+          <button type="button" onclick="switchTab('settings')" data-tab="settings" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors">
             <i data-lucide="users" class="w-4 h-4"></i>
-            <span>สมาชิกครอบครัว</span>
+            <span>จัดการโปรไฟล์</span>
           </button>
         </nav>
 
         <div class="flex items-center gap-2">
-          <button onclick="openDailyMetricModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 transition-all active:scale-95">
-            <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+          <button type="button" onclick="openDailyMetricModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111621] hover:bg-[#161d2b] border border-slate-800 text-xs font-semibold text-slate-200 transition-colors active:scale-95">
+            <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-emerald-400"></i>
             <span>บันทึกสุขภาพวันนี้</span>
           </button>
-          <button onclick="openWorkoutModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+          <button type="button" onclick="openWorkoutModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs transition-colors active:scale-95">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>เพิ่ม Workout</span>
           </button>
@@ -226,22 +301,46 @@
   <!-- ========================================================= -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- Global Empty State (0 athletes) -->
-    <div id="global-empty-athletes" class="hidden glass-card rounded-3xl p-8 sm:p-12 text-center max-w-2xl mx-auto my-6">
-      <div class="w-16 h-16 rounded-3xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-4">
-        <i data-lucide="users" class="w-8 h-8"></i>
-      </div>
-      <h2 class="font-display text-xl font-bold text-white mb-2">ATHLETE OS — Production Mode</h2>
-      <p class="text-sm text-slate-400 mb-6 leading-relaxed">
-        ระบบเชื่อมต่อฐานข้อมูลและ AI Coach อัตโนมัติ สร้างโปรไฟล์สมาชิกคนแรกเพื่อเริ่มบันทึกสุขภาพและนำเข้าไฟล์ <code class="font-num text-cyan-300">.GPX</code> จาก Zepp / Amazfit ได้ทันที
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button onclick="openAthleteModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-500/20 transition-all">
+    <!-- ========================================================= -->
+    <!-- PROFILE HUB LANDING SCREEN (Root "/" — Never Auto-Redirects) -->
+    <!-- ========================================================= -->
+    <section id="view-profile-hub" class="hidden max-w-4xl mx-auto py-4 sm:py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-800/80">
+        <div>
+          <p class="font-num text-[11px] uppercase tracking-[0.16em] text-slate-400 mb-1.5">ATHLETE OS • PROFILE DIRECTORY</p>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">เลือกโปรไฟล์นักกีฬา</h1>
+          <p class="text-sm text-slate-400 mt-1">เลือกโปรไฟล์ของคุณเพื่อเข้าสู่แดชบอร์ด หรือบันทึกบุ๊กมาร์กลิงก์ส่วนตัว (<code class="font-num text-xs text-slate-300">?u=slug</code>) บนมือถือของแต่ละคน</p>
+        </div>
+        <button type="button" onclick="openAthleteModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-200 text-slate-950 text-xs font-bold transition-colors active:scale-95 shrink-0">
           <i data-lucide="user-plus" class="w-4 h-4"></i>
-          <span>สร้างโปรไฟล์สมาชิกคนแรก</span>
+          <span>สร้างโปรไฟล์ใหม่</span>
         </button>
       </div>
-    </div>
+
+      <!-- Unknown Slug Banner (shown only if ?u=xxx did not match any profile) -->
+      <div id="hub-unknown-slug-banner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/30 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs text-amber-200">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          <span id="hub-unknown-slug-text">ไม่พบโปรไฟล์ที่ระบุ</span>
+        </div>
+        <button type="button" id="hub-create-unknown-btn" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">สร้างโปรไฟล์นี้</button>
+      </div>
+
+      <!-- Profile Cards Grid -->
+      <div id="profile-hub-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Subtle Tip Strip -->
+      <div class="rounded-2xl bg-[#111621]/70 border border-slate-800/70 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          <span>เปิดลิงก์ <span class="font-num text-slate-300">/?u=ชื่อของคุณ</span> แล้วกด <strong>Add to Home Screen</strong> เพื่อเข้าโปรไฟล์ตัวเองทันทีใน 1 แตะ</span>
+        </div>
+        <span id="hub-member-count" class="font-num text-[11px] text-slate-400">0 / 10 โปรไฟล์</span>
+      </div>
+    </section>
+
+    <!-- Global Empty State (kept as hidden fallback marker) -->
+    <div id="global-empty-athletes" class="hidden"></div>
 
     <!-- Main Athlete Content Wrapper -->
     <div id="athlete-content-wrapper">
@@ -971,14 +1070,14 @@
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-display text-lg font-bold text-white">จัดการสมาชิกในครอบครัว (2–10 คน)</h2>
-            <p class="text-xs text-slate-400">โครงร่าง Body Battery (ชาย/หญิง/เด็ก) และสมการ TRIMP/Max HR ตรวจจับอัตโนมัติจากข้อมูลโปรไฟล์</p>
+            <h2 class="font-display text-lg font-bold text-white">จัดการโปรไฟล์ทั้งหมด</h2>
+            <p class="text-xs text-slate-400">โครงร่าง Body Battery และสมการ TRIMP / Max HR ปรับตามเพศและอายุอัตโนมัติ แยกข้อมูลแต่ละคนชัดเจน</p>
           </div>
           <div class="flex items-center gap-2">
-            <span id="settings-member-count" class="font-num text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400">0 / 10 คน</span>
-            <button onclick="openAthleteModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 active:scale-95">
+            <span id="settings-member-count" class="font-num text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#111621] border border-slate-800 text-slate-300">0 / 10 คน</span>
+            <button type="button" onclick="openAthleteModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs transition-colors active:scale-95">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>+ เพิ่มสมาชิกใหม่</span>
+              <span>สร้างโปรไฟล์ใหม่</span>
             </button>
           </div>
         </div>
@@ -1015,8 +1114,8 @@
 
   </main>
 
-  <!-- Mobile Bottom 4-Tab Bar -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/90 bg-[#070b14]/95 backdrop-blur-xl px-2 py-2">
+  <!-- Mobile Bottom 4-Tab Bar (hidden on Profile Hub) -->
+  <nav id="mobile-tab-bar" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/90 bg-[#090c12]/95 backdrop-blur-xl px-2 py-2">
     <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
@@ -1101,87 +1200,116 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL: ADD / EDIT FAMILY MEMBER                           -->
+  <!-- MODAL: ADD / EDIT PROFILE (Native <dialog> + :user-invalid) -->
   <!-- ========================================================= -->
-  <div id="modal-athlete" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="glass-card rounded-3xl w-full max-w-lg p-6 border border-slate-700 my-auto">
-      <div class="flex items-center justify-between mb-4">
+  <dialog id="modal-athlete" closedby="any" aria-labelledby="modal-athlete-title" class="native-modal">
+    <div class="modal-panel glass-card rounded-2xl w-full p-5 sm:p-6 border border-slate-700/80">
+      <div class="flex items-start justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
         <div>
-          <h3 id="modal-athlete-title" class="font-display text-base font-bold text-white">+ เพิ่มสมาชิกใหม่</h3>
-          <p class="text-xs text-slate-400">โครงร่าง Body Battery และสูตรคำนวณจะปรับตามเพศและวันเกิดอัตโนมัติ</p>
+          <h1 id="modal-athlete-title" class="font-display text-base font-bold text-white">สร้างโปรไฟล์ใหม่</h1>
+          <p class="text-xs text-slate-400 mt-0.5">โครงร่าง Body Battery และสูตรคำนวณจะปรับตามเพศและอายุอัตโนมัติ</p>
         </div>
-        <button onclick="closeModal('modal-athlete')" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" onclick="closeModal('modal-athlete')" aria-label="ปิดหน้าต่าง" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
 
-      <form id="form-athlete" onsubmit="handleSaveAthlete(event)" class="space-y-4">
-        <input type="hidden" id="a-id" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">ชื่อสมาชิก</label>
-            <input id="a-name" type="text" required placeholder="เช่น พี่ชาย, แฟน, น้อง..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-emerald-500" />
+      <form id="form-athlete" class="athlete-form space-y-4" onsubmit="handleSaveAthlete(event)">
+        <input type="hidden" id="a-id" name="id" />
+
+        <!-- Visible Inline Error Summary (server or custom errors) -->
+        <div id="athlete-form-error" role="alert" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/35 px-3.5 py-2.5 text-xs text-rose-200 flex items-start gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+          <span id="athlete-form-error-text"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="field-group">
+            <label for="a-name" class="block text-xs font-medium text-slate-300 mb-1">ชื่อโปรไฟล์ <span aria-hidden="true" class="text-rose-400">*</span></label>
+            <input id="a-name" name="name" type="text" required autocomplete="name" enterkeyhint="next" autofocus placeholder="เช่น พี่ปลั๊ก, แม่, น้องมิ้น" data-error="a-name-err" class="athlete-field-input w-full bg-[#090c12] border border-slate-700/90 rounded-xl px-3 py-2 text-sm text-white transition-colors" />
+            <div id="a-name-err" class="athlete-field-error">กรุณาระบุชื่อโปรไฟล์</div>
           </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">URL Slug (ภาษาอังกฤษตัวเล็ก)</label>
-            <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl px-3 focus-within:border-emerald-500">
-              <span class="font-num text-xs text-slate-500 mr-1">?u=</span>
-              <input id="a-slug" type="text" required pattern="[a-z0-9_-]+" placeholder="pluk" class="w-full bg-transparent py-2.5 text-sm font-num text-cyan-300 outline-none" />
+
+          <div class="field-group">
+            <label for="a-slug" class="block text-xs font-medium text-slate-300 mb-1">ลิงก์ส่วนตัว (Slug) <span aria-hidden="true" class="text-rose-400">*</span></label>
+            <span id="a-slug-hint" class="block text-[11px] text-slate-400 mb-1">อังกฤษตัวเล็กหรือตัวเลข เช่น <code class="font-num text-slate-300">pluk</code>, <code class="font-num text-slate-300">mom</code></span>
+            <div class="slug-shell flex items-center bg-[#090c12] border border-slate-700/90 rounded-xl px-3 transition-colors">
+              <span class="font-num text-xs text-slate-500 mr-1 select-none">?u=</span>
+              <input id="a-slug" name="slug" type="text" required minlength="2" maxlength="32" pattern="[a-z0-9_-]{2,32}" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="auto" aria-describedby="a-slug-hint" data-error="a-slug-err" class="athlete-field-input w-full bg-transparent py-2 text-sm font-num text-cyan-300 border-0 !outline-none" />
             </div>
+            <div id="a-slug-err" class="athlete-field-error">ใช้ภาษาอังกฤษตัวเล็ก ตัวเลข _ หรือ - อย่างน้อย 2 ตัวอักษร</div>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">เพศ (Sex)</label>
-            <select id="a-sex" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-emerald-500">
-              <option value="male">ชาย (Male)</option>
-              <option value="female">หญิง (Female)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">วันเกิด</label>
-            <input id="a-birth" type="date" required value="1988-01-01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-xs font-num text-white outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">น้ำหนัก (กก.)</label>
-            <input id="a-weight" type="number" step="0.1" min="10" max="220" required value="60" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-num text-white outline-none focus:border-emerald-500" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">ส่วนสูง (ซม.)</label>
-            <input id="a-height" type="number" step="0.5" min="70" max="230" required value="170" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-num text-white outline-none focus:border-emerald-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <fieldset class="field-group">
+            <legend class="block text-xs font-medium text-slate-300 mb-1.5">เพศ (ใช้ปรับสมการ TRIMP &amp; Body) <span aria-hidden="true" class="text-rose-400">*</span></legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label for="a-sex-male" class="sex-radio-option flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl bg-[#090c12] border border-slate-700/90 text-xs font-semibold text-slate-300 cursor-pointer transition-colors">
+                <input id="a-sex-male" type="radio" name="sex" value="male" checked class="sr-only" />
+                <span>ชาย (Male)</span>
+              </label>
+              <label for="a-sex-female" class="sex-radio-option flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl bg-[#090c12] border border-slate-700/90 text-xs font-semibold text-slate-300 cursor-pointer transition-colors">
+                <input id="a-sex-female" type="radio" name="sex" value="female" class="sr-only" />
+                <span>หญิง (Female)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="a-birth" class="block text-xs font-medium text-slate-300 mb-1.5">วันเกิด <span aria-hidden="true" class="text-rose-400">*</span></label>
+            <input id="a-birth" name="birth_date" type="date" required value="1992-01-01" data-error="a-birth-err" class="athlete-field-input w-full bg-[#090c12] border border-slate-700/90 rounded-xl px-3 py-2 text-xs font-num text-white" />
+            <div id="a-birth-err" class="athlete-field-error">กรุณาเลือกวันเกิด</div>
           </div>
         </div>
 
-        <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="field-group">
+            <label for="a-weight" class="block text-xs font-medium text-slate-300 mb-1">น้ำหนัก (กก.) <span aria-hidden="true" class="text-rose-400">*</span></label>
+            <input id="a-weight" name="weight_kg" type="number" inputmode="decimal" step="0.1" min="10" max="220" required value="60" data-error="a-weight-err" class="athlete-field-input w-full bg-[#090c12] border border-slate-700/90 rounded-xl px-3 py-2 text-sm font-num text-white" />
+            <div id="a-weight-err" class="athlete-field-error">ระบุน้ำหนักระหว่าง 10–220 กก.</div>
+          </div>
+          <div class="field-group">
+            <label for="a-height" class="block text-xs font-medium text-slate-300 mb-1">ส่วนสูง (ซม.) <span aria-hidden="true" class="text-rose-400">*</span></label>
+            <input id="a-height" name="height_cm" type="number" inputmode="decimal" step="0.5" min="70" max="230" required value="170" data-error="a-height-err" class="athlete-field-input w-full bg-[#090c12] border border-slate-700/90 rounded-xl px-3 py-2 text-sm font-num text-white" />
+            <div id="a-height-err" class="athlete-field-error">ระบุส่วนสูงระหว่าง 70–230 ซม.</div>
+          </div>
+        </div>
+
+        <div class="bg-[#090c12] border border-slate-800 rounded-xl p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-300">ค่าฐานชีพจรและ HRV</span>
-            <button type="button" onclick="autoCalculateMaxHR()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-[11px] font-semibold text-cyan-300">
-              <i data-lucide="calculator" class="w-3 h-3"></i>
+            <button type="button" onclick="autoCalculateMaxHR(true)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 transition-colors">
+              <i data-lucide="calculator" class="w-3 h-3 text-cyan-400"></i>
               <span>คำนวณ Max HR อัตโนมัติ</span>
             </button>
           </div>
-          <div class="grid grid-cols-3 gap-3">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Max HR</label>
-              <input id="a-maxhr" type="number" min="130" max="220" required value="181" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-num text-white outline-none" />
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="field-group">
+              <label for="a-maxhr" class="block text-[11px] text-slate-400 mb-1">Max HR</label>
+              <input id="a-maxhr" name="max_hr" type="number" inputmode="numeric" min="120" max="230" required value="184" data-error="a-maxhr-err" class="athlete-field-input w-full bg-[#111621] border border-slate-700/90 rounded-xl px-2.5 py-2 text-sm font-num text-white" />
+              <div id="a-maxhr-err" class="athlete-field-error">120–230 bpm</div>
             </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Resting HR</label>
-              <input id="a-rhr" type="number" min="35" max="115" required value="55" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-num text-white outline-none" />
+            <div class="field-group">
+              <label for="a-rhr" class="block text-[11px] text-slate-400 mb-1">Resting HR</label>
+              <input id="a-rhr" name="resting_hr" type="number" inputmode="numeric" min="30" max="120" required value="55" data-error="a-rhr-err" class="athlete-field-input w-full bg-[#111621] border border-slate-700/90 rounded-xl px-2.5 py-2 text-sm font-num text-white" />
+              <div id="a-rhr-err" class="athlete-field-error">30–120 bpm</div>
             </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">HRV ฐาน (ms)</label>
-              <input id="a-hrv" type="number" min="15" max="160" required value="60" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-num text-white outline-none" />
+            <div class="field-group">
+              <label for="a-hrv" class="block text-[11px] text-slate-400 mb-1">HRV ฐาน (ms)</label>
+              <input id="a-hrv" name="hrv_baseline" type="number" inputmode="numeric" min="10" max="250" required value="60" data-error="a-hrv-err" class="athlete-field-input w-full bg-[#111621] border border-slate-700/90 rounded-xl px-2.5 py-2 text-sm font-num text-white" />
+              <div id="a-hrv-err" class="athlete-field-error">10–250 ms</div>
             </div>
           </div>
         </div>
 
-        <div class="flex gap-2.5 pt-1">
-          <button type="button" onclick="closeModal('modal-athlete')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">ยกเลิก</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20">บันทึกโปรไฟล์</button>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-athlete')" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition-colors">ยกเลิก</button>
+          <button type="submit" id="btn-save-athlete" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-white hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-bold transition-colors">บันทึกโปรไฟล์</button>
         </div>
       </form>
     </div>
-  </div>
+  </dialog>
 
   <!-- ========================================================= -->
   <!-- MODAL: DAILY HEALTH METRICS                               -->
@@ -2453,7 +2581,7 @@
         if (!res.ok || !json.ok) {
           return { ok: false, error: json.error || `HTTP ${res.status}` };
         }
-        return { ok: true, data: json.data };
+        return { ok: true, data: json.data, syncToken: json.syncToken };
       } catch (err) {
         return { ok: false, error: err?.message || 'Network error' };
       }
@@ -2502,9 +2630,14 @@
 
     async function refreshBackendSync() {
       await initStorage();
-      const matched = athletes.find(a => a.id === activeAthleteId) || athletes.find(a => a.slug === getUrlSlug()) || athletes[0] || null;
-      activeAthleteId = matched?.id || null;
-      if (matched) setUrlSlug(matched.slug);
+      const urlSlug = getUrlSlug();
+      if (activeAthleteId) {
+        const stillExists = athletes.find(a => a.id === activeAthleteId);
+        activeAthleteId = stillExists?.id || null;
+      } else if (urlSlug) {
+        const matched = athletes.find(a => a.slug === urlSlug) || null;
+        activeAthleteId = matched?.id || null;
+      }
       renderAll();
       showToast(isSupabaseLive ? 'ซิงก์ข้อมูลจาก Supabase ล่าสุดแล้ว' : 'ไม่สามารถเชื่อมต่อ Supabase ได้ — ใช้ข้อมูล Local ชั่วคราว');
     }
@@ -2573,8 +2706,10 @@
     }
 
     // =========================================================================
-    // 5. URL ROUTING (?u=slug)
+    // 5. URL ROUTING ("/" -> Profile Hub, "/?u=slug" -> Direct Profile)
     // =========================================================================
+    let unknownUrlSlug = null;
+
     function getUrlSlug() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('u')) return params.get('u').trim().toLowerCase();
@@ -2582,53 +2717,95 @@
       return m ? m[1].toLowerCase() : null;
     }
 
-    function setUrlSlug(slug) {
+    function setUrlSlug(slug, push = true) {
       if (!slug) return;
       try {
         const u = new URL(window.location.href);
+        if (u.searchParams.get('u') === slug) return;
         u.searchParams.set('u', slug);
-        window.history.replaceState({}, '', u.toString());
+        u.hash = '';
+        if (push) window.history.pushState({ slug }, '', u.toString());
+        else window.history.replaceState({ slug }, '', u.toString());
       } catch (e) {
         try { window.location.hash = 'u=' + slug; } catch (err) {}
       }
     }
 
-    function getActiveAthlete() {
-      return athletes.find(a => a.id === activeAthleteId) || athletes[0] || null;
+    function clearUrlSlug(push = true) {
+      try {
+        const u = new URL(window.location.href);
+        if (!u.searchParams.has('u') && !u.hash) return;
+        u.searchParams.delete('u');
+        u.hash = '';
+        if (push) window.history.pushState({ slug: null }, '', u.toString());
+        else window.history.replaceState({ slug: null }, '', u.toString());
+      } catch (e) {}
     }
 
-    function selectAthlete(slug) {
-      const found = athletes.find(a => a.slug === slug) || athletes[0];
+    function getActiveAthlete() {
+      if (!activeAthleteId) return null;
+      return athletes.find(a => a.id === activeAthleteId) || null;
+    }
+
+    function enterProfileHub(push = true) {
+      activeAthleteId = null;
+      unknownUrlSlug = null;
+      toggleProfileDropdown(false);
+      clearUrlSlug(push);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectAthlete(slug, push = true) {
+      const found = athletes.find(a => a.slug === slug);
       if (!found) return;
       activeAthleteId = found.id;
-      setUrlSlug(found.slug);
+      unknownUrlSlug = null;
+      setUrlSlug(found.slug, push);
       toggleProfileDropdown(false);
-      renderAll();
+      switchTab('dashboard');
     }
 
     // =========================================================================
     // 6. MAIN RENDERING CONTROLLER
     // =========================================================================
     function renderAll() {
+      const ath = getActiveAthlete();
+      const hubEl = document.getElementById('view-profile-hub');
+      const wrap = document.getElementById('athlete-content-wrapper');
+      const strip = document.getElementById('active-athlete-strip');
+      const settingsEl = document.getElementById('view-settings');
+      const desktopBar = document.getElementById('desktop-tab-bar');
+      const mobileBar = document.getElementById('mobile-tab-bar');
+      const switcher = document.getElementById('top-profile-switcher');
+      const copyBtn = document.getElementById('top-copy-link-btn');
+
       renderTopBar();
       renderFamilyGrid();
 
-      const ath = getActiveAthlete();
-      const emptyGlobal = document.getElementById('global-empty-athletes');
-      const wrap = document.getElementById('athlete-content-wrapper');
-      const strip = document.getElementById('active-athlete-strip');
-
       if (!ath) {
-        wrap.classList.add('hidden');
-        strip.classList.add('hidden');
-        emptyGlobal.classList.toggle('hidden', currentTab === 'settings');
+        // Show clean Profile Hub on "/" — never auto-redirect to athletes[0]
+        if (hubEl) hubEl.classList.remove('hidden');
+        if (wrap) wrap.classList.add('hidden');
+        if (strip) strip.classList.add('hidden');
+        if (settingsEl) settingsEl.classList.add('hidden');
+        if (desktopBar) desktopBar.classList.remove('lg:flex');
+        if (mobileBar) mobileBar.classList.add('hidden');
+        if (switcher) switcher.classList.add('hidden');
+        if (copyBtn) copyBtn.classList.add('hidden');
+        renderProfileHub();
         lucide.createIcons();
         return;
       }
 
-      emptyGlobal.classList.add('hidden');
-      wrap.classList.toggle('hidden', currentTab === 'settings');
-      strip.classList.remove('hidden');
+      if (hubEl) hubEl.classList.add('hidden');
+      if (desktopBar) desktopBar.classList.add('lg:flex');
+      if (mobileBar) mobileBar.classList.remove('hidden');
+      if (switcher) switcher.classList.remove('hidden');
+      if (copyBtn) copyBtn.classList.remove('hidden');
+      if (settingsEl) settingsEl.classList.toggle('hidden', currentTab !== 'settings');
+      if (wrap) wrap.classList.toggle('hidden', currentTab === 'settings');
+      if (strip) strip.classList.remove('hidden');
 
       const metrics = metricsByAthlete[ath.id] || [];
       const workouts = workoutsByAthlete[ath.id] || [];
@@ -2645,15 +2822,110 @@
       lucide.createIcons();
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderProfileHub() {
+      const grid = document.getElementById('profile-hub-grid');
+      const countEl = document.getElementById('hub-member-count');
+      const banner = document.getElementById('hub-unknown-slug-banner');
+      const bannerText = document.getElementById('hub-unknown-slug-text');
+      const bannerBtn = document.getElementById('hub-create-unknown-btn');
+      if (!grid) return;
+
+      if (countEl) countEl.textContent = `${athletes.length} / 10 โปรไฟล์`;
+
+      if (unknownUrlSlug && banner && bannerText && bannerBtn) {
+        banner.classList.remove('hidden');
+        bannerText.textContent = `ไม่พบโปรไฟล์ "?u=${unknownUrlSlug}" — เลือกโปรไฟล์ที่มีอยู่ด้านล่าง หรือสร้างโปรไฟล์ใหม่ด้วยชื่อนี้`;
+        bannerBtn.onclick = () => openAthleteModal(null, unknownUrlSlug);
+      } else if (banner) {
+        banner.classList.add('hidden');
+      }
+
+      const cards = athletes.map(a => {
+        const age = calcAge(a.birth_date);
+        const fem = a.sex === 'female';
+        const wList = workoutsByAthlete[a.id] || [];
+        const mList = metricsByAthlete[a.id] || [];
+        const latestW = wList.toSorted(compareWorkoutsDesc)[0] || null;
+        const latestM = mList.toSorted((x, y) => String(y.metric_date).localeCompare(String(x.metric_date)))[0] || null;
+        const sexLabel = age < 14 ? 'เยาวชน' : (fem ? 'หญิง' : 'ชาย');
+        const safeName = escapeHtml(a.name);
+        const safeSlug = escapeHtml(a.slug);
+
+        return `
+          <div onclick="selectAthlete('${safeSlug}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAthlete('${safeSlug}');}" class="group glass-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer hover:border-slate-600 hover:bg-[#161d2b] transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl ${fem ? 'bg-rose-500/15 border-rose-500/30 text-rose-300' : 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300'} border flex items-center justify-center font-display text-base font-bold shrink-0">
+                    ${safeName.charAt(0).toUpperCase()}
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="font-display text-base font-bold text-white group-hover:text-emerald-300 transition-colors truncate">${safeName}</h2>
+                    <p class="font-num text-[11px] text-slate-400 truncate">?u=${safeSlug}</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 shrink-0">${sexLabel} • ${age} ปี</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+                <div class="rounded-xl bg-[#090c12] border border-slate-800/80 px-3 py-2">
+                  <p class="text-[10px] text-slate-400">บันทึกการซ้อม</p>
+                  <p class="font-num text-sm font-bold text-white mt-0.5">${wList.length} <span class="text-[10px] font-normal text-slate-400">รายการ</span></p>
+                </div>
+                <div class="rounded-xl bg-[#090c12] border border-slate-800/80 px-3 py-2">
+                  <p class="text-[10px] text-slate-400">อัปเดตล่าสุด</p>
+                  <p class="font-num text-xs font-semibold text-slate-200 mt-1 truncate">${latestM ? formatThaiDate(latestM.metric_date) : (latestW ? formatThaiDate(latestW.workout_date) : 'ยังไม่มีข้อมูล')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80" onclick="event.stopPropagation()">
+              <span onclick="selectAthlete('${safeSlug}')" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 group-hover:translate-x-0.5 transition-transform">
+                <span>เข้าสู่แดชบอร์ด</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="copyPersonalUrl('${safeSlug}')" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors" title="คัดลอกลิงก์ส่วนตัว (?u=${safeSlug})">
+                  <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="openAthleteModal('${a.id}')" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors" title="แก้ไขโปรไฟล์">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>`;
+      });
+
+      const addCard = athletes.length < 10 ? `
+        <button type="button" onclick="openAthleteModal()" class="group rounded-2xl border border-dashed border-slate-700 hover:border-slate-500 bg-[#111621]/40 hover:bg-[#111621] p-6 flex flex-col items-center justify-center text-center min-h-[196px] transition-all">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 group-hover:border-slate-600 flex items-center justify-center text-slate-300 group-hover:text-white mb-3 transition-colors">
+            <i data-lucide="user-plus" class="w-5 h-5"></i>
+          </div>
+          <span class="font-display text-sm font-bold text-white">สร้างโปรไฟล์ใหม่</span>
+          <span class="text-xs text-slate-400 mt-1">แยกข้อมูลสุขภาพ, ไฟล์ .FIT และ AI โค้ชส่วนตัว</span>
+        </button>` : '';
+
+      grid.innerHTML = cards.join('') + addCard;
+    }
+
     function renderTopBar() {
       const ath = getActiveAthlete();
       document.getElementById('top-member-count').textContent = `${athletes.length}/10`;
 
       if (!ath) {
         document.getElementById('top-avatar').textContent = '?';
-        document.getElementById('top-name').textContent = 'ยังไม่มีสมาชิก';
-        document.getElementById('top-meta').textContent = 'เพิ่มสมาชิกเพื่อเริ่มต้น';
-        document.getElementById('profile-dropdown-list').innerHTML = `<p class="text-[11px] text-slate-400 text-center py-3">ยังไม่มีสมาชิก</p>`;
+        document.getElementById('top-name').textContent = 'เลือกโปรไฟล์';
+        document.getElementById('top-meta').textContent = `${athletes.length} โปรไฟล์`;
+        document.getElementById('profile-dropdown-list').innerHTML = `<p class="text-[11px] text-slate-400 text-center py-3">เลือกโปรไฟล์จากหน้าหลัก</p>`;
         return;
       }
 
@@ -2662,22 +2934,22 @@
       const av = document.getElementById('top-avatar');
       av.textContent = ath.name.charAt(0).toUpperCase();
       av.className = fem
-        ? 'w-7 h-7 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-xs font-bold text-rose-300 shrink-0'
-        : 'w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xs font-bold text-emerald-300 shrink-0';
+        ? 'w-7 h-7 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-xs font-bold text-rose-300 shrink-0'
+        : 'w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-xs font-bold text-cyan-300 shrink-0';
 
       document.getElementById('top-name').textContent = ath.name;
-      document.getElementById('top-meta').textContent = `${age < 14 ? '🧒 เด็ก' : (fem ? '♀ หญิง' : '♂ ชาย')} • ?u=${ath.slug}`;
+      document.getElementById('top-meta').textContent = `${age < 14 ? 'เยาวชน' : (fem ? 'หญิง' : 'ชาย')} • ?u=${ath.slug}`;
 
       document.getElementById('profile-dropdown-list').innerHTML = athletes.map(a => {
         const aAge = calcAge(a.birth_date);
         const active = a.id === ath.id;
         const isF = a.sex === 'female';
         return `
-          <button onclick="selectAthlete('${a.slug}')" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-all ${active ? 'bg-emerald-500/15 border border-emerald-500/30' : 'hover:bg-slate-800 border border-transparent'}">
+          <button type="button" onclick="selectAthlete('${escapeHtml(a.slug)}')" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors ${active ? 'bg-slate-800 border border-slate-700' : 'hover:bg-slate-900 border border-transparent'}">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 h-7 rounded-lg ${isF ? 'bg-rose-500/20 text-rose-300' : 'bg-cyan-500/20 text-cyan-300'} flex items-center justify-center text-xs font-bold shrink-0">${a.name.charAt(0).toUpperCase()}</span>
+              <span class="w-7 h-7 rounded-lg ${isF ? 'bg-rose-500/15 text-rose-300' : 'bg-cyan-500/15 text-cyan-300'} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(a.name).charAt(0).toUpperCase()}</span>
               <div class="min-w-0">
-                <p class="text-xs font-bold text-white truncate">${a.name}</p>
+                <p class="text-xs font-bold text-white truncate">${escapeHtml(a.name)}</p>
                 <p class="text-[10px] text-slate-400 truncate">${isF ? '♀ หญิง' : '♂ ชาย'} • ${aAge} ปี • ?u=${a.slug}</p>
               </div>
             </div>
@@ -2745,7 +3017,6 @@
       const unitEl = document.getElementById('battery-unit');
       const pillEl = document.getElementById('battery-status-pill');
       const dateSub = document.getElementById('battery-date-sub');
-      const glow1 = document.getElementById('bg-glow-1');
 
       if (readiness === null) {
         liq.setAttribute('opacity', '0');
@@ -2780,28 +3051,24 @@
           unitEl.className = 'font-num text-xl font-bold text-emerald-400';
           pillEl.textContent = 'Peak Ready • พร้อมลุย';
           pillEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-          glow1.className = 'absolute -top-36 -left-36 w-[440px] h-[440px] bg-emerald-500/15 rounded-full blur-[130px] transition-colors duration-700';
         } else if (readiness >= 65) {
           s1.setAttribute('stop-color', '#0891b2'); s2.setAttribute('stop-color', '#06b6d4'); s3.setAttribute('stop-color', '#22d3ee');
           outline.setAttribute('stroke', '#22d3ee'); scan.setAttribute('stop-color', '#22d3ee');
           unitEl.className = 'font-num text-xl font-bold text-cyan-400';
           pillEl.textContent = 'Good • พร้อมปานกลาง';
           pillEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40';
-          glow1.className = 'absolute -top-36 -left-36 w-[440px] h-[440px] bg-cyan-500/15 rounded-full blur-[130px] transition-colors duration-700';
         } else if (readiness >= 45) {
           s1.setAttribute('stop-color', '#b45309'); s2.setAttribute('stop-color', '#f59e0b'); s3.setAttribute('stop-color', '#fbbf24');
           outline.setAttribute('stroke', '#fbbf24'); scan.setAttribute('stop-color', '#fbbf24');
           unitEl.className = 'font-num text-xl font-bold text-amber-400';
           pillEl.textContent = 'Moderate • คุมโซนเบา';
           pillEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40';
-          glow1.className = 'absolute -top-36 -left-36 w-[440px] h-[440px] bg-amber-500/15 rounded-full blur-[130px] transition-colors duration-700';
         } else {
           s1.setAttribute('stop-color', '#991b1b'); s2.setAttribute('stop-color', '#ef4444'); s3.setAttribute('stop-color', '#f87171');
           outline.setAttribute('stroke', '#f87171'); scan.setAttribute('stop-color', '#f87171');
           unitEl.className = 'font-num text-xl font-bold text-rose-400';
           pillEl.textContent = 'Low • พักฟื้น 100%';
           pillEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40';
-          glow1.className = 'absolute -top-36 -left-36 w-[440px] h-[440px] bg-rose-500/15 rounded-full blur-[130px] transition-colors duration-700';
         }
       }
 
@@ -3181,10 +3448,10 @@
       const grid = document.getElementById('family-grid');
       if (athletes.length === 0) {
         grid.innerHTML = `
-          <div class="md:col-span-2 lg:col-span-3 glass-card rounded-3xl p-8 text-center">
-            <p class="text-sm font-semibold text-white mb-1">ยังไม่มีสมาชิกในครอบครัว</p>
-            <p class="text-xs text-slate-400 mb-4">เพิ่มสมาชิกคนแรกเพื่อเริ่มเก็บสถิติและสร้างลิงก์ ?u=slug</p>
-            <button onclick="openAthleteModal()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">+ เพิ่มสมาชิกคนแรก</button>
+          <div class="md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-8 text-center">
+            <p class="text-sm font-semibold text-white mb-1">ยังไม่มีโปรไฟล์สมาชิก</p>
+            <p class="text-xs text-slate-400 mb-4">สร้างโปรไฟล์แรกเพื่อเริ่มเก็บสถิติและลิงก์ส่วนตัว ?u=slug</p>
+            <button type="button" onclick="openAthleteModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs transition-colors">สร้างโปรไฟล์แรก</button>
           </div>`;
         return;
       }
@@ -3195,37 +3462,38 @@
         const fem = a.sex === 'female';
         const isCurrent = activeAth && a.id === activeAth.id;
         const wCount = (workoutsByAthlete[a.id] || []).length;
+        const safeName = escapeHtml(a.name);
+        const safeSlug = escapeHtml(a.slug);
+        const sexLabel = age < 14 ? 'เยาวชน' : (fem ? 'หญิง' : 'ชาย');
 
         return `
-          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between ${isCurrent ? 'border-emerald-500/50 ring-1 ring-emerald-500/25' : ''}">
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between ${isCurrent ? 'border-emerald-500/45 ring-1 ring-emerald-500/20' : ''}">
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-2xl ${fem ? 'bg-rose-500/20 border-rose-500/40 text-rose-300' : 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'} border flex items-center justify-center font-display text-base font-extrabold shrink-0">
-                    ${a.name.charAt(0).toUpperCase()}
+                  <div class="w-11 h-11 rounded-xl ${fem ? 'bg-rose-500/15 border-rose-500/30 text-rose-300' : 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300'} border flex items-center justify-center font-display text-base font-bold shrink-0">
+                    ${safeName.charAt(0).toUpperCase()}
                   </div>
                   <div class="min-w-0">
-                    <h4 class="text-sm font-bold text-white truncate">${a.name}</h4>
-                    <p class="font-num text-[11px] text-cyan-400 truncate">?u=${a.slug}</p>
+                    <h4 class="text-sm font-bold text-white truncate">${safeName}</h4>
+                    <p class="font-num text-[11px] text-slate-400 truncate">?u=${safeSlug}</p>
                   </div>
                 </div>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${fem ? 'bg-rose-500/15 text-rose-300' : 'bg-cyan-500/15 text-cyan-300'} shrink-0">
-                  ${age < 14 ? '🧒 เด็ก' : (fem ? '♀ หญิง' : '♂ ชาย')}
-                </span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 shrink-0">${sexLabel}</span>
               </div>
               <div class="grid grid-cols-3 gap-2 text-center text-xs my-3">
-                <div class="bg-slate-950/75 rounded-xl p-2"><p class="text-[10px] text-slate-400">อายุ / หนัก</p><p class="font-num font-bold text-white">${age}ปี / ${a.weight_kg}กก.</p></div>
-                <div class="bg-slate-950/75 rounded-xl p-2"><p class="text-[10px] text-slate-400">Max / RHR</p><p class="font-num font-bold text-rose-300">${a.max_hr} / ${a.resting_hr}</p></div>
-                <div class="bg-slate-950/75 rounded-xl p-2"><p class="text-[10px] text-slate-400">HRV / ซ้อม</p><p class="font-num font-bold text-emerald-300">${a.hrv_baseline} / ${wCount}</p></div>
+                <div class="bg-[#090c12] border border-slate-800/80 rounded-xl p-2"><p class="text-[10px] text-slate-400">อายุ / หนัก</p><p class="font-num font-bold text-white">${age}ปี / ${a.weight_kg}กก.</p></div>
+                <div class="bg-[#090c12] border border-slate-800/80 rounded-xl p-2"><p class="text-[10px] text-slate-400">Max / RHR</p><p class="font-num font-bold text-rose-300">${a.max_hr} / ${a.resting_hr}</p></div>
+                <div class="bg-[#090c12] border border-slate-800/80 rounded-xl p-2"><p class="text-[10px] text-slate-400">HRV / ซ้อม</p><p class="font-num font-bold text-emerald-300">${a.hrv_baseline} / ${wCount}</p></div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 pt-3 border-t border-slate-800/80">
-              <button onclick="selectAthlete('${a.slug}'); switchTab('dashboard');" class="flex-1 py-2 rounded-xl text-xs font-semibold ${isCurrent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 hover:bg-slate-700 text-white'}">
+              <button type="button" onclick="selectAthlete('${safeSlug}')" class="flex-1 py-2 rounded-xl text-xs font-semibold transition-colors ${isCurrent ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white'}">
                 ${isCurrent ? 'กำลังดูอยู่' : 'เปิดแดชบอร์ด'}
               </button>
-              <button onclick="copyPersonalUrl('${a.slug}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300" title="คัดลอกลิงก์ส่วนตัว"><i data-lucide="link-2" class="w-4 h-4"></i></button>
-              <button onclick="openAthleteModal('${a.id}')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" title="แก้ไข"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-              <button onclick="askDeleteAthlete('${a.id}', '${a.name.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400" title="ลบ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="copyPersonalUrl('${safeSlug}')" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors" title="คัดลอกลิงก์ส่วนตัว"><i data-lucide="link-2" class="w-4 h-4"></i></button>
+              <button type="button" onclick="openAthleteModal('${a.id}')" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors" title="แก้ไข"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button type="button" onclick="askDeleteAthlete('${a.id}', '${safeName.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-slate-900 hover:bg-rose-500/15 border border-slate-800 text-slate-400 hover:text-rose-300 transition-colors" title="ลบ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
           </div>`;
       }).join('');
@@ -3467,11 +3735,63 @@
     }
 
     // =========================================================================
-    // 9. CRUD HANDLERS
+    // 9. CRUD HANDLERS (Profile Creation with Auto-Slug & Inline Validation)
     // =========================================================================
-    function openAthleteModal(editId = null) {
-      if (!editId && athletes.length >= 10) { showToast('ครบสูงสุด 10 สมาชิกแล้ว'); return; }
-      document.getElementById('form-athlete').reset();
+    let athleteSlugManuallyEdited = false;
+
+    function getSelectedAthleteSex() {
+      const checked = document.querySelector('#form-athlete input[name="sex"]:checked');
+      return checked ? checked.value : 'male';
+    }
+
+    function setSelectedAthleteSex(val) {
+      const target = document.querySelector(`#form-athlete input[name="sex"][value="${val === 'female' ? 'female' : 'male'}"]`);
+      if (target) target.checked = true;
+    }
+
+    function suggestUniqueSlugFromName(rawName, excludeId = '') {
+      const ascii = String(rawName || '')
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 24);
+      const base = ascii.length >= 2 ? ascii : `member-${athletes.length + 1}`;
+      let candidate = base;
+      let idx = 2;
+      while (athletes.some(a => a.slug === candidate && a.id !== excludeId)) {
+        candidate = `${base}-${idx++}`;
+      }
+      return candidate;
+    }
+
+    function setAthleteFormError(msg) {
+      const box = document.getElementById('athlete-form-error');
+      const txt = document.getElementById('athlete-form-error-text');
+      if (!box || !txt) return;
+      if (msg) {
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+      } else {
+        txt.textContent = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function openAthleteModal(editId = null, prefillSlug = '') {
+      if (!editId && athletes.length >= 10) { showToast('ครบสูงสุด 10 โปรไฟล์แล้ว'); return; }
+      const form = document.getElementById('form-athlete');
+      form.reset();
+      setAthleteFormError('');
+      athleteSlugManuallyEdited = Boolean(editId || prefillSlug);
+
+      const saveBtn = document.getElementById('btn-save-athlete');
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editId ? 'บันทึกการแก้ไข' : 'สร้างโปรไฟล์';
+      }
+
       if (editId) {
         const a = athletes.find(x => x.id === editId);
         if (!a) return;
@@ -3479,7 +3799,7 @@
         document.getElementById('a-id').value = a.id;
         document.getElementById('a-name').value = a.name;
         document.getElementById('a-slug').value = a.slug;
-        document.getElementById('a-sex').value = a.sex;
+        setSelectedAthleteSex(a.sex);
         document.getElementById('a-birth').value = a.birth_date;
         document.getElementById('a-weight').value = a.weight_kg;
         document.getElementById('a-height').value = a.height_cm;
@@ -3487,31 +3807,56 @@
         document.getElementById('a-rhr').value = a.resting_hr;
         document.getElementById('a-hrv').value = a.hrv_baseline;
       } else {
-        document.getElementById('modal-athlete-title').textContent = '+ เพิ่มสมาชิกครอบครัวใหม่';
+        document.getElementById('modal-athlete-title').textContent = 'สร้างโปรไฟล์ใหม่';
         document.getElementById('a-id').value = '';
+        setSelectedAthleteSex('male');
+        if (prefillSlug) {
+          document.getElementById('a-slug').value = String(prefillSlug).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        }
         autoCalculateMaxHR(false);
       }
       openModal('modal-athlete');
     }
 
     function autoCalculateMaxHR(notify = true) {
-      const sex = document.getElementById('a-sex').value;
+      const sex = getSelectedAthleteSex();
       const age = calcAge(document.getElementById('a-birth').value);
       const hr = formulaMaxHR(sex, age);
       document.getElementById('a-maxhr').value = hr;
-      if (notify) showToast(`Max HR = ${hr} bpm (อายุ ${age} ปี • ${age < 14 ? 'เด็ก' : (sex === 'female' ? 'Gulati หญิง' : 'Tanaka ชาย')})`);
+      if (notify) showToast(`Max HR = ${hr} bpm (อายุ ${age} ปี • ${age < 14 ? 'เยาวชน' : (sex === 'female' ? 'Gulati หญิง' : 'Tanaka ชาย')})`);
     }
 
     async function handleSaveAthlete(e) {
       e.preventDefault();
+      setAthleteFormError('');
+
       const editId = document.getElementById('a-id').value;
-      const slug = document.getElementById('a-slug').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-      if (athletes.some(a => a.slug === slug && a.id !== editId)) { showToast(`Slug "?u=${slug}" ถูกใช้แล้ว`); return; }
+      const nameInput = document.getElementById('a-name');
+      const slugInput = document.getElementById('a-slug');
+      const nameVal = nameInput.value.trim();
+
+      let rawSlug = slugInput.value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+      if (rawSlug.length < 2) {
+        rawSlug = suggestUniqueSlugFromName(nameVal, editId);
+      }
+      slugInput.value = rawSlug;
+
+      if (!nameVal) {
+        setAthleteFormError('กรุณาระบุชื่อโปรไฟล์');
+        nameInput.focus();
+        return;
+      }
+      if (athletes.some(a => a.slug === rawSlug && a.id !== editId)) {
+        setAthleteFormError(`ลิงก์ส่วนตัว "?u=${rawSlug}" ถูกใช้งานแล้ว กรุณาเปลี่ยนเป็นชื่ออื่น`);
+        slugInput.setAttribute('aria-invalid', 'true');
+        slugInput.focus();
+        return;
+      }
 
       const payload = {
-        slug,
-        name: document.getElementById('a-name').value.trim(),
-        sex: document.getElementById('a-sex').value,
+        slug: rawSlug,
+        name: nameVal,
+        sex: getSelectedAthleteSex(),
         birth_date: document.getElementById('a-birth').value,
         weight_kg: Number(document.getElementById('a-weight').value),
         height_cm: Number(document.getElementById('a-height').value),
@@ -3520,52 +3865,72 @@
         hrv_baseline: Number(document.getElementById('a-hrv').value)
       };
 
-      if (editId) {
-        if (isSupabaseLive) {
-          const { ok, data, error } = await apiDb('update_athlete', { id: editId, payload });
-          if (!ok) { showToast('อัปเดตไม่สำเร็จ: ' + error); return; }
-          athletes[athletes.findIndex(a => a.id === editId)] = data;
-        } else {
-          const i = athletes.findIndex(a => a.id === editId);
-          athletes[i] = { ...athletes[i], ...payload };
-          saveLocalStorage();
-        }
-        if (activeAthleteId === editId) setUrlSlug(slug);
-        showToast(`อัปเดตโปรไฟล์ ${payload.name} แล้ว`);
-      } else {
-        if (isSupabaseLive) {
-          const { ok, data, error } = await apiDb('create_athlete', { payload });
-          if (!ok) { showToast('เพิ่มไม่สำเร็จ: ' + error); return; }
-          athletes.push(data);
-          metricsByAthlete[data.id] = []; workoutsByAthlete[data.id] = [];
-          activeAthleteId = data.id;
-        } else {
-          const c = { id: 'local-ath-' + Date.now(), ...payload };
-          athletes.push(c);
-          metricsByAthlete[c.id] = []; workoutsByAthlete[c.id] = [];
-          activeAthleteId = c.id;
-          saveLocalStorage();
-        }
-        setUrlSlug(slug);
-        showToast(`เพิ่มสมาชิก "${payload.name}" เรียบร้อย`);
+      const saveBtn = document.getElementById('btn-save-athlete');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'กำลังบันทึก...';
       }
-      closeModal('modal-athlete');
-      renderAll();
+
+      try {
+        if (editId) {
+          if (isSupabaseLive) {
+            const { ok, data, syncToken, error } = await apiDb('update_athlete', { id: editId, payload });
+            if (!ok) { setAthleteFormError('อัปเดตไม่สำเร็จ: ' + error); return; }
+            athletes[athletes.findIndex(a => a.id === editId)] = data;
+            if (syncToken) syncTokensBySlug[data.slug] = syncToken;
+          } else {
+            const i = athletes.findIndex(a => a.id === editId);
+            athletes[i] = { ...athletes[i], ...payload };
+            saveLocalStorage();
+          }
+          if (activeAthleteId === editId) setUrlSlug(rawSlug, false);
+          closeModal('modal-athlete');
+          renderAll();
+          showToast(`อัปเดตโปรไฟล์ ${payload.name} แล้ว`);
+        } else {
+          if (isSupabaseLive) {
+            const { ok, data, syncToken, error } = await apiDb('create_athlete', { payload });
+            if (!ok) { setAthleteFormError('สร้างโปรไฟล์ไม่สำเร็จ: ' + error); return; }
+            athletes.push(data);
+            metricsByAthlete[data.id] = []; workoutsByAthlete[data.id] = [];
+            if (syncToken) syncTokensBySlug[data.slug] = syncToken;
+            activeAthleteId = data.id;
+          } else {
+            const c = { id: 'local-ath-' + Date.now(), ...payload };
+            athletes.push(c);
+            metricsByAthlete[c.id] = []; workoutsByAthlete[c.id] = [];
+            activeAthleteId = c.id;
+            saveLocalStorage();
+          }
+          unknownUrlSlug = null;
+          setUrlSlug(rawSlug, true);
+          closeModal('modal-athlete');
+          switchTab('dashboard');
+          showToast(`สร้างโปรไฟล์ "${payload.name}" (?u=${rawSlug}) เรียบร้อย`);
+        }
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = editId ? 'บันทึกการแก้ไข' : 'สร้างโปรไฟล์';
+        }
+      }
     }
 
     function askDeleteAthlete(id, name) {
-      openConfirm(`ลบสมาชิก "${name}"?`, 'ประวัติการซ้อมและค่าสุขภาพของสมาชิกคนนี้จะถูกลบทั้งหมด', async () => {
+      openConfirm(`ลบโปรไฟล์ "${name}"?`, 'ประวัติการซ้อมและค่าสุขภาพของโปรไฟล์นี้จะถูกลบทั้งหมด', async () => {
         if (isSupabaseLive) {
           const { ok, error } = await apiDb('delete_athlete', { id });
           if (!ok) { showToast('ลบไม่สำเร็จ: ' + error); return; }
         }
         athletes = athletes.filter(a => a.id !== id);
         delete metricsByAthlete[id]; delete workoutsByAthlete[id];
-        activeAthleteId = athletes[0]?.id || null;
-        if (athletes[0]) setUrlSlug(athletes[0].slug);
         if (!isSupabaseLive) saveLocalStorage();
-        renderAll();
-        showToast(`ลบ "${name}" แล้ว`);
+        if (activeAthleteId === id) {
+          enterProfileHub(false);
+        } else {
+          renderAll();
+        }
+        showToast(`ลบโปรไฟล์ "${name}" แล้ว`);
       });
     }
 
@@ -3690,13 +4055,13 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.className = active
-          ? 'nav-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-          : 'nav-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-slate-800/70 border border-transparent';
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors bg-slate-800/90 text-white border border-slate-700'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-colors text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent';
       });
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.className = active
-          ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-emerald-400 bg-emerald-500/10'
+          ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-white bg-slate-800/90'
           : 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-slate-400';
       });
       renderAll();
@@ -3727,12 +4092,22 @@
 
     function openModal(id) {
       const m = document.getElementById(id);
-      m.classList.remove('hidden'); m.classList.add('flex');
+      if (!m) return;
+      if (m.tagName === 'DIALOG') {
+        if (!m.open) m.showModal();
+      } else {
+        m.classList.remove('hidden'); m.classList.add('flex');
+      }
       lucide.createIcons();
     }
     function closeModal(id) {
       const m = document.getElementById(id);
-      m.classList.add('hidden'); m.classList.remove('flex');
+      if (!m) return;
+      if (m.tagName === 'DIALOG') {
+        if (m.open) m.close();
+      } else {
+        m.classList.add('hidden'); m.classList.remove('flex');
+      }
       if (id === 'modal-coach-report') {
         activeModalWorkoutId = null;
         if (modalWoAiAbortController) {
@@ -3740,6 +4115,115 @@
           modalWoAiAbortController = null;
         }
       }
+    }
+
+    // Progressive enhancement: light-dismiss fallback for <dialog closedby="any"> on Safari
+    // and post-interaction :user-invalid ARIA + error syncing for #form-athlete
+    function initModernDialogAndFormHelpers() {
+      if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+          let pressedOutside = false;
+          dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e, dialog)) dialog.close();
+          });
+        });
+      }
+
+      const form = document.getElementById('form-athlete');
+      if (!form) return;
+
+      const nameEl = document.getElementById('a-name');
+      const slugEl = document.getElementById('a-slug');
+      const birthEl = document.getElementById('a-birth');
+
+      // Auto-suggest slug from name on new profile creation
+      if (nameEl && slugEl) {
+        nameEl.addEventListener('input', () => {
+          if (athleteSlugManuallyEdited || document.getElementById('a-id').value) return;
+          const v = nameEl.value.trim();
+          slugEl.value = v ? suggestUniqueSlugFromName(v) : '';
+        });
+        slugEl.addEventListener('input', () => {
+          athleteSlugManuallyEdited = true;
+          const cleaned = slugEl.value.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (slugEl.value !== cleaned) slugEl.value = cleaned;
+          slugEl.setCustomValidity('');
+        });
+      }
+
+      // Auto-recalculate Max HR on new profiles when sex or birth date changes
+      if (birthEl) {
+        birthEl.addEventListener('change', () => {
+          if (!document.getElementById('a-id').value) autoCalculateMaxHR(false);
+        });
+      }
+      form.querySelectorAll('input[name="sex"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!document.getElementById('a-id').value) autoCalculateMaxHR(false);
+        });
+      });
+
+      // Consistent ARIA + :user-invalid sync with single polite live region
+      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.className = 'visually-hidden';
+      document.body.append(announcer);
+      let announceTimer;
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset?.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const dirty = new WeakSet();
+      const syncFieldAria = (el, announce = false) => {
+        if (!el || !el.matches?.('input, select, textarea') || el.type === 'hidden' || el.type === 'radio') return;
+        const isInvalid = supportsUserInvalid
+          ? el.matches(':user-invalid')
+          : (dirty.has(el) && !el.validity.valid);
+        if (!supportsUserInvalid) {
+          el.classList.toggle('user-invalid-fallback', isInvalid);
+        }
+        el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+        linkError(el, isInvalid);
+        if (isInvalid && announce && el.dataset?.error) {
+          const errNode = document.getElementById(el.dataset.error);
+          if (errNode) {
+            clearTimeout(announceTimer);
+            announcer.textContent = '';
+            announceTimer = setTimeout(() => { announcer.textContent = errNode.textContent.trim(); }, 350);
+          }
+        }
+      };
+
+      form.querySelectorAll('input, select, textarea').forEach((el) => {
+        if (el.type !== 'hidden' && el.type !== 'radio') el.setAttribute('aria-invalid', 'false');
+      });
+      form.addEventListener('blur', (e) => { dirty.add(e.target); syncFieldAria(e.target, true); }, true);
+      form.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) syncFieldAria(e.target, false); });
+      form.addEventListener('invalid', (e) => { dirty.add(e.target); syncFieldAria(e.target, false); }, true);
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          form.querySelectorAll('input, select, textarea').forEach((el) => {
+            dirty.delete(el);
+            el.classList.remove('user-invalid-fallback');
+            if (el.type !== 'hidden' && el.type !== 'radio') {
+              el.setAttribute('aria-invalid', 'false');
+              linkError(el, false);
+            }
+          });
+        });
+      });
     }
 
     function openConfirm(title, desc, fn) {
@@ -4596,14 +5080,32 @@
         });
       }
 
+      initModernDialogAndFormHelpers();
+
       await initStorage();
-      const slug = getUrlSlug();
-      const matched = athletes.find(a => a.slug === slug) || athletes[0] || null;
-      if (matched) {
-        activeAthleteId = matched.id;
-        setUrlSlug(matched.slug);
-      }
-      switchTab('dashboard');
+      const applyRouteFromUrl = () => {
+        const slug = getUrlSlug();
+        if (slug) {
+          const matched = athletes.find(a => a.slug === slug) || null;
+          if (matched) {
+            activeAthleteId = matched.id;
+            unknownUrlSlug = null;
+            switchTab('dashboard');
+          } else {
+            activeAthleteId = null;
+            unknownUrlSlug = slug;
+            renderAll();
+          }
+        } else {
+          // Root URL "/" ALWAYS opens the Profile Hub — never redirects to athletes[0]
+          activeAthleteId = null;
+          unknownUrlSlug = null;
+          renderAll();
+        }
+      };
+
+      applyRouteFromUrl();
+      window.addEventListener('popstate', applyRouteFromUrl);
 
       // Automatic background refresh so iPhone Shortcuts syncs appear immediately on open tabs
       async function silentCheckForUpdates() {

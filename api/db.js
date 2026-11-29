@@ -135,17 +135,57 @@ export default async function handler(req, res) {
     switch (action) {
       case 'create_athlete': {
         const record = pickFields(payload, ATHLETE_FIELDS);
+        record.slug = String(record.slug || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        record.name = String(record.name || '').trim();
+        if (!record.name) return res.status(400).json({ ok: false, error: 'กรุณาระบุชื่อโปรไฟล์' });
+        if (!record.slug || record.slug.length < 2) {
+          return res.status(400).json({ ok: false, error: 'URL Slug ต้องเป็นภาษาอังกฤษตัวเล็ก/ตัวเลขอย่างน้อย 2 ตัวอักษร' });
+        }
+        if (record.sex !== 'male' && record.sex !== 'female') {
+          return res.status(400).json({ ok: false, error: 'กรุณาระบุเพศ (male หรือ female)' });
+        }
+        if (!record.birth_date || !/^\d{4}-\d{2}-\d{2}$/.test(String(record.birth_date))) {
+          return res.status(400).json({ ok: false, error: 'รูปแบบวันเกิดไม่ถูกต้อง (YYYY-MM-DD)' });
+        }
+        record.weight_kg = Number(record.weight_kg) || 60;
+        record.height_cm = Number(record.height_cm) || 170;
+        record.max_hr = Math.round(Number(record.max_hr) || 185);
+        record.resting_hr = Math.round(Number(record.resting_hr) || 55);
+        record.hrv_baseline = Math.round(Number(record.hrv_baseline) || 60);
+
         const { data, error } = await sb.from('athletes').insert(record).select().single();
-        if (error) return res.status(400).json({ ok: false, error: error.message });
-        return res.status(200).json({ ok: true, data });
+        if (error) {
+          const msg = error.code === '23505' ? `Slug "?u=${record.slug}" ถูกใช้งานแล้ว กรุณาเปลี่ยนชื่อลิงก์` : error.message;
+          return res.status(400).json({ ok: false, error: msg });
+        }
+        return res.status(200).json({ ok: true, data, syncToken: createUserSyncToken(data.slug) });
       }
 
       case 'update_athlete': {
         if (!id) return res.status(400).json({ ok: false, error: 'Missing athlete id' });
         const record = pickFields(payload, ATHLETE_FIELDS);
+        if (record.slug !== undefined) {
+          record.slug = String(record.slug || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (!record.slug || record.slug.length < 2) {
+            return res.status(400).json({ ok: false, error: 'URL Slug ต้องเป็นภาษาอังกฤษตัวเล็ก/ตัวเลขอย่างน้อย 2 ตัวอักษร' });
+          }
+        }
+        if (record.name !== undefined) {
+          record.name = String(record.name || '').trim();
+          if (!record.name) return res.status(400).json({ ok: false, error: 'กรุณาระบุชื่อโปรไฟล์' });
+        }
+        if (record.weight_kg !== undefined) record.weight_kg = Number(record.weight_kg);
+        if (record.height_cm !== undefined) record.height_cm = Number(record.height_cm);
+        if (record.max_hr !== undefined) record.max_hr = Math.round(Number(record.max_hr));
+        if (record.resting_hr !== undefined) record.resting_hr = Math.round(Number(record.resting_hr));
+        if (record.hrv_baseline !== undefined) record.hrv_baseline = Math.round(Number(record.hrv_baseline));
+
         const { data, error } = await sb.from('athletes').update(record).eq('id', id).select().single();
-        if (error) return res.status(400).json({ ok: false, error: error.message });
-        return res.status(200).json({ ok: true, data });
+        if (error) {
+          const msg = error.code === '23505' ? `Slug "?u=${record.slug}" ถูกใช้งานแล้ว กรุณาเปลี่ยนชื่อลิงก์` : error.message;
+          return res.status(400).json({ ok: false, error: msg });
+        }
+        return res.status(200).json({ ok: true, data, syncToken: createUserSyncToken(data.slug) });
       }
 
       case 'delete_athlete': {
