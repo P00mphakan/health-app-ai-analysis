@@ -429,25 +429,7 @@
       <!-- ========================================================= -->
       <section id="view-dashboard" class="tab-pane space-y-6">
 
-        <!-- 1. GLOBAL TIMEFRAME SELECTOR (DEFAULT: 1W) -->
-        <div class="glass-card rounded-2xl p-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="calendar-range" class="w-4 h-4 text-cyan-400 shrink-0"></i>
-            <span class="text-xs font-semibold text-slate-300">ช่วงเวลาแสดงกราฟ:</span>
-            <span id="tf-summary-label" class="font-num text-[11px] text-slate-400 hidden sm:inline">ย้อนหลัง 7 วัน</span>
-          </div>
-          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 w-full sm:w-auto" id="timeframe-bar">
-            <button onclick="setTimeframe('1D')" data-tf="1D" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">1 วัน</button>
-            <button onclick="setTimeframe('1W')" data-tf="1W" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">1 สัปดาห์</button>
-            <button onclick="setTimeframe('1M')" data-tf="1M" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">1 เดือน</button>
-            <button onclick="setTimeframe('1Y')" data-tf="1Y" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">1 ปี</button>
-            <button onclick="setTimeframe('2Y')" data-tf="2Y" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">2 ปี</button>
-            <button onclick="setTimeframe('3Y')" data-tf="3Y" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">3 ปี</button>
-            <button onclick="setTimeframe('ALL')" data-tf="ALL" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all">ทั้งหมด</button>
-          </div>
-        </div>
-
-        <!-- 2. HERO ROW: BODY ENERGY BATTERY SVG + DAILY COACHING BRIEF -->
+        <!-- 1. HERO ROW: BODY ENERGY BATTERY SVG + DAILY COACHING BRIEF -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           <!-- LEFT: AUTO-DETECTED BODY ENERGY BATTERY -->
@@ -714,8 +696,31 @@
           </div>
         </div>
 
-        <!-- 4. THREE RESPONSIVE DARK-MODE LINE CHARTS (CONTROLLED BY TIMEFRAME) -->
-        <div class="space-y-5">
+        <!-- 4. ANALYTICS & CHARTS SECTION (INTEGRATED TIMEFRAME HEADER) -->
+        <div id="analytics-charts-section" class="space-y-4 pt-2">
+          <!-- Charts Header + Segmented Timeframe Filter -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-[#111621] border border-slate-800 flex items-center justify-center text-cyan-400 shrink-0">
+                <i data-lucide="line-chart" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="font-display text-base font-bold text-white leading-tight">แนวโน้มและกราฟวิเคราะห์</h2>
+                <p class="text-xs text-slate-400 mt-0.5">ช่วงข้อมูล: <span id="tf-summary-label" class="font-num text-slate-300">ย้อนหลัง 7 วัน</span></p>
+              </div>
+            </div>
+
+            <div class="inline-flex items-center gap-0.5 p-1 rounded-xl bg-[#111621] border border-slate-800 overflow-x-auto no-scrollbar max-w-full" id="timeframe-bar" role="group" aria-label="เลือกช่วงเวลาแสดงกราฟ">
+              <button type="button" onclick="setTimeframe('1D')" data-tf="1D" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">1 วัน</button>
+              <button type="button" onclick="setTimeframe('1W')" data-tf="1W" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">1 สัปดาห์</button>
+              <button type="button" onclick="setTimeframe('1M')" data-tf="1M" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">1 เดือน</button>
+              <button type="button" onclick="setTimeframe('1Y')" data-tf="1Y" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">1 ปี</button>
+              <button type="button" onclick="setTimeframe('2Y')" data-tf="2Y" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">2 ปี</button>
+              <button type="button" onclick="setTimeframe('3Y')" data-tf="3Y" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">3 ปี</button>
+              <button type="button" onclick="setTimeframe('ALL')" data-tf="ALL" class="tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors">ทั้งหมด</button>
+            </div>
+          </div>
+
           <!-- Period Summary Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="glass-card rounded-2xl p-3.5">
@@ -737,7 +742,7 @@
           </div>
 
           <!-- Chart 1: Body Energy % & Sleep / Resting HR / HRV -->
-          <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h3 class="font-display text-sm sm:text-base font-bold text-white">1. พลังงานร่างกาย • การนอน • หัวใจพัก (Energy % • Sleep • RHR • HRV)</h3>
@@ -3141,13 +3146,14 @@
     }
 
     function renderDashboard(ath, metrics, workouts, fullTimeline) {
-      // 1. Update Timeframe Pills
+      // 1. Update Timeframe Pills (Segmented Control)
       document.getElementById('tf-summary-label').textContent = TF_LABELS[currentTimeframe];
       document.querySelectorAll('.tf-btn').forEach(btn => {
         const active = btn.dataset.tf === currentTimeframe;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.className = active
-          ? 'tf-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
-          : 'tf-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800';
+          ? 'tf-btn px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors bg-white text-slate-950'
+          : 'tf-btn px-2.5 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors text-slate-400 hover:text-white hover:bg-slate-800/70';
       });
 
       // 2. Auto-detect Body Energy SVG Silhouette
