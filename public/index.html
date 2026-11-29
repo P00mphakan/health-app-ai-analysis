@@ -188,6 +188,75 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Rich Sports-Scientist Markdown Typography (Daily Brief, Post-Workout & Coach Chat) */
+    .coach-md {
+      line-height: 1.62;
+      word-break: break-word;
+    }
+    .coach-md > * + * {
+      margin-top: 0.5rem;
+    }
+    .coach-md h2, .coach-md h3 {
+      font-family: 'Prompt', 'Inter', sans-serif;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+      margin-top: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+    .coach-md h2 { font-size: 0.875rem; }
+    .coach-md h3 { font-size: 0.8125rem; color: #e2e8f0; }
+    .coach-md strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .coach-md code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      padding: 0.08rem 0.35rem;
+      border-radius: 0.35rem;
+      background: rgba(148, 163, 184, 0.14);
+      color: #7dd3fc;
+    }
+    .coach-md ul, .coach-md ol {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .coach-md ul { list-style-type: disc; }
+    .coach-md ol { list-style-type: decimal; }
+    .coach-md li::marker { color: #64748b; }
+    .coach-md .md-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 0.75rem;
+      background: rgba(9, 12, 18, 0.75);
+      margin-top: 0.55rem;
+    }
+    .coach-md table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      text-align: left;
+    }
+    .coach-md th {
+      padding: 0.5rem 0.65rem;
+      font-family: 'Prompt', 'Inter', sans-serif;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.55);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      white-space: nowrap;
+    }
+    .coach-md td {
+      padding: 0.48rem 0.65rem;
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      vertical-align: top;
+    }
+    .coach-md tr:last-child td { border-bottom: none; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #090c12; }
     ::-webkit-scrollbar-thumb { background: #232c3d; border-radius: 999px; }
@@ -542,10 +611,10 @@
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="quickAskCoach('daily', 'วันนี้ควรวิ่งโซนไหนกี่นาที?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">วันนี้วิ่งโซนไหนดี?</button>
                   <button type="button" onclick="quickAskCoach('daily', 'ตีแบดเย็นนี้ไหวไหม?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">ตีแบดเย็นนี้ไหวไหม?</button>
-                  <button type="button" onclick="quickAskCoach('daily', 'ลด ACWR ยังไงให้ปลอดภัย?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">ลด ACWR ยังไงดี?</button>
-                  <button type="button" onclick="quickAskCoach('daily', 'สรุปฟอร์ม 7 วันล่าสุดให้หน่อย')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">สรุปฟอร์ม 7 วัน</button>
+                  <button type="button" onclick="quickAskCoach('daily', 'วางตารางซ้อมสัปดาห์นี้เป็นตารางให้หน่อย ให้บาลานซ์กับกีฬาที่เล่นประจำ')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">ตารางซ้อมสัปดาห์นี้</button>
+                  <button type="button" onclick="quickAskCoach('daily', 'สรุปฟอร์มและสถิติ 7 วันล่าสุดแบบนักกีฬาพร้อมตารางให้หน่อย')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">สรุปฟอร์ม 7 วัน</button>
                 </div>
-                <div id="daily-chat-thread" class="hidden max-h-48 overflow-y-auto space-y-2 rounded-2xl bg-slate-950/75 border border-slate-800 p-3"></div>
+                <div id="daily-chat-thread" class="hidden max-h-[420px] overflow-y-auto space-y-2.5 rounded-2xl bg-[#090c12]/90 border border-slate-800 p-3"></div>
                 <form id="daily-chat-form" onsubmit="handleCoachChatSubmit(event, 'daily')" class="flex gap-2">
                   <input id="daily-chat-input" type="text" placeholder="ถามโค้ชต่อเกี่ยวกับข้อมูลของคุณ..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
                   <button id="daily-chat-send" type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 transition-all active:scale-95">ส่ง</button>
@@ -1172,10 +1241,11 @@
           <button type="button" onclick="quickAskCoach('modal', 'พรุ่งนี้ควรซ้อมอะไรต่อดี?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">พรุ่งนี้ซ้อมอะไรต่อดี?</button>
           <button type="button" onclick="quickAskCoach('modal', 'ทำไม HR เซสชันนี้เป็นแบบนี้ ต้องปรับโซนยังไง?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">วิเคราะห์ HR เพิ่ม</button>
           <button type="button" onclick="quickAskCoach('modal', 'จัดตารางฟื้นฟู 48 ชม. หลังซ้อมนี้ให้หน่อย')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">แผนฟื้นฟู 48 ชม.</button>
-          <button type="button" onclick="quickAskCoach('modal', 'หลังซ้อมนี้ควรกินอะไรฟื้นตัวดี?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">กินอะไรฟื้นตัวดี?</button>
+          <button type="button" onclick="quickAskCoach('modal', 'วิเคราะห์เซสชันนี้แบบนักกีฬาพร้อมตารางสรุปสถิติและคำแนะนำเรซหน้าให้หน่อย')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">วิเคราะห์เชิงลึก + ตาราง</button>
+          <button type="button" onclick="quickAskCoach('modal', 'หลังซ้อมนี้ควรกินอะไรฟื้นตัวและพักกี่ชั่วโมงดี?')" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 transition-all">แผนฟื้นตัวหลังซ้อม</button>
         </div>
 
-        <div id="cr-chat-thread" class="hidden max-h-52 overflow-y-auto space-y-2 rounded-2xl bg-slate-950/80 border border-slate-800 p-3"></div>
+        <div id="cr-chat-thread" class="hidden max-h-[420px] overflow-y-auto space-y-2.5 rounded-2xl bg-[#090c12]/90 border border-slate-800 p-3"></div>
 
         <form id="cr-chat-form" onsubmit="handleCoachChatSubmit(event, 'modal')" class="flex gap-2">
           <input id="cr-chat-input" type="text" placeholder="พิมพ์ถามโค้ชต่อเกี่ยวกับ Workout นี้..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none" />
@@ -2079,17 +2149,110 @@
     }
 
     // =========================================================================
-    // 3B. AI COACH API (/api/coach) + SUPABASE CACHE + RULE-BASED FALLBACK
+    // 3B. AI COACH API (/api/coach) + MARKDOWN RENDERER + SUPABASE CACHE
     // =========================================================================
+    function formatCoachInlineMd(raw) {
+      let s = escapeHtml(raw);
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      return s;
+    }
+
+    function renderCoachMarkdown(mdText) {
+      const text = String(mdText || '-')
+        .replace(/\r\n/g, '\n')
+        .replace(/\s+•\s+/g, '\n• ')
+        .trim();
+      const lines = text.split('\n');
+      const out = [];
+      let i = 0;
+
+      const isTableRow = (ln) => /^\s*\|.*\|\s*$/.test(ln);
+      const isTableSep = (ln) => /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(ln);
+      const splitTableCells = (ln) => ln.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) { i++; continue; }
+
+        // Markdown Table
+        if (isTableRow(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+          const headers = splitTableCells(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && isTableRow(lines[i])) {
+            rows.push(splitTableCells(lines[i]));
+            i++;
+          }
+          const thHtml = headers.map((h) => `<th>${formatCoachInlineMd(h)}</th>`).join('');
+          const bodyHtml = rows
+            .map((r) => `<tr>${headers.map((_, idx) => `<td>${formatCoachInlineMd(r[idx] || '')}</td>`).join('')}</tr>`)
+            .join('');
+          out.push(`<div class="md-table-wrap"><table><thead><tr>${thHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`);
+          continue;
+        }
+
+        // Headings (## / ###)
+        const headingMatch = trimmed.match(/^(#{2,4})\s+(.+)$/);
+        if (headingMatch) {
+          const tag = headingMatch[1].length <= 2 ? 'h2' : 'h3';
+          out.push(`<${tag}>${formatCoachInlineMd(headingMatch[2])}</${tag}>`);
+          i++;
+          continue;
+        }
+
+        // Unordered list (- / * / •)
+        if (/^[-*•]\s+/.test(trimmed)) {
+          const items = [];
+          while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) {
+            items.push(`<li>${formatCoachInlineMd(lines[i].replace(/^\s*[-*•]\s+/, ''))}</li>`);
+            i++;
+          }
+          out.push(`<ul>${items.join('')}</ul>`);
+          continue;
+        }
+
+        // Ordered list (1. / 1))
+        if (/^\d+[.)]\s+/.test(trimmed)) {
+          const items = [];
+          while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
+            items.push(`<li>${formatCoachInlineMd(lines[i].replace(/^\s*\d+[.)]\s+/, ''))}</li>`);
+            i++;
+          }
+          out.push(`<ol>${items.join('')}</ol>`);
+          continue;
+        }
+
+        // Paragraph (group consecutive plain lines)
+        const para = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !/^#{2,4}\s+/.test(lines[i].trim()) &&
+          !/^[-*•]\s+/.test(lines[i].trim()) &&
+          !/^\d+[.)]\s+/.test(lines[i].trim()) &&
+          !(isTableRow(lines[i]) && i + 1 < lines.length && isTableSep(lines[i + 1]))
+        ) {
+          para.push(formatCoachInlineMd(lines[i].trim()));
+          i++;
+        }
+        out.push(`<p>${para.join('<br>')}</p>`);
+      }
+
+      return out.join('');
+    }
+
     function createCoachBlockCard(cardCls, titleCls, titleText, bodyCls, bodyText) {
       const card = document.createElement('div');
       card.className = cardCls;
       const title = document.createElement('p');
       title.className = titleCls;
       title.textContent = titleText;
-      const body = document.createElement('p');
-      body.className = bodyCls;
-      body.textContent = bodyText || '-';
+      const body = document.createElement('div');
+      body.className = `${bodyCls} coach-md`;
+      body.innerHTML = renderCoachMarkdown(bodyText || '-');
       card.append(title, body);
       return card;
     }
@@ -2361,6 +2524,7 @@
       const controller = new AbortController();
       dailyAiAbortController = controller;
 
+      const recentWorkouts = (workoutsByAthlete[ath.id] || []).toSorted(compareWorkoutsDesc).slice(0, 10);
       const result = await callCoachApi(
         {
           mode: 'daily',
@@ -2380,7 +2544,8 @@
             note: 'ยังไม่มีข้อมูล Sleep/HRV/RHR เช้านี้ ประเมินจากโหลดการซ้อมจริงเท่านั้น',
             estimated_readiness_from_load: readiness
           },
-          pmc: latestPmc
+          pmc: latestPmc,
+          recentWorkouts
         },
         controller
       );
@@ -2489,12 +2654,14 @@
         trimp: fallbackRep.trimp
       };
 
+      const recentWorkouts = (workoutsByAthlete[ath.id] || []).toSorted(compareWorkoutsDesc).slice(0, 10);
       const result = await callCoachApi(
         {
           mode: 'workout',
           athlete: ath,
           workout: enrichedWorkout,
-          pmc: dayPmc
+          pmc: dayPmc,
+          recentWorkouts
         },
         controller
       );
@@ -4317,18 +4484,23 @@
 
         const bubble = document.createElement('div');
         bubble.className = msg.role === 'user'
-          ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-emerald-500/20 border border-emerald-500/35 px-3 py-2 text-xs text-emerald-100 whitespace-pre-line leading-relaxed'
-          : 'max-w-[92%] rounded-2xl rounded-bl-sm bg-slate-900 border border-slate-700/90 px-3 py-2 text-xs text-slate-200 whitespace-pre-line leading-relaxed';
+          ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-emerald-500/20 border border-emerald-500/35 px-3.5 py-2 text-xs text-emerald-100 whitespace-pre-line leading-relaxed'
+          : 'max-w-[96%] w-full sm:w-auto rounded-2xl rounded-bl-sm bg-[#111621] border border-slate-700/80 px-4 py-3 text-xs text-slate-200 leading-relaxed';
 
         if (msg.role === 'assistant' && msg.providerLabel) {
           const meta = document.createElement('div');
-          meta.className = 'text-[9.5px] font-num font-semibold text-cyan-400 mb-1';
+          meta.className = 'text-[9.5px] font-num font-semibold text-cyan-400 mb-1.5';
           meta.textContent = msg.providerLabel;
           bubble.appendChild(meta);
         }
 
         const textNode = document.createElement('div');
-        textNode.textContent = msg.content;
+        if (msg.role === 'assistant') {
+          textNode.className = 'coach-md';
+          textNode.innerHTML = renderCoachMarkdown(msg.content);
+        } else {
+          textNode.textContent = msg.content;
+        }
         bubble.appendChild(textNode);
 
         wrap.appendChild(bubble);
@@ -4401,7 +4573,7 @@
             metrics: latestMetric,
             pmc: latestPmc,
             workout: activeWorkout,
-            recentWorkouts: workouts.slice(0, 7),
+            recentWorkouts: workouts.slice(0, 10),
             report: activeReport,
             history: historyBefore,
             message: messageText

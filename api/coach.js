@@ -34,6 +34,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid mode (expected "daily", "workout", or "chat")' });
   }
 
-  const result = await runAiCoach({ mode, athlete, metrics, workout, pmc });
+  const result = await runAiCoach({ mode, athlete, metrics, workout, pmc, recentWorkouts });
   return res.status(200).json(result);
 }
