@@ -1296,13 +1296,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="field-group">
             <label for="a-name" class="block text-xs font-medium text-slate-300 mb-1">ชื่อโปรไฟล์ <span aria-hidden="true" class="text-rose-400">*</span></label>
-            <input id="a-name" name="name" type="text" required autocomplete="name" enterkeyhint="next" autofocus placeholder="เช่น พี่ปลั๊ก, แม่, น้องมิ้น" data-error="a-name-err" class="athlete-field-input w-full bg-[#090c12] border border-slate-700/90 rounded-xl px-3 py-2 text-sm text-white transition-colors" />
+            <input id="a-name" name="name" type="text" required autocomplete="name" enterkeyhint="next" autofocus placeholder="ชื่อจริง ชื่อเล่น หรือนามแฝง" data-error="a-name-err" class="athlete-field-input w-full bg-[#090c12] border border-slate-700/90 rounded-xl px-3 py-2 text-sm text-white transition-colors" />
             <div id="a-name-err" class="athlete-field-error">กรุณาระบุชื่อโปรไฟล์</div>
           </div>
 
           <div class="field-group">
             <label for="a-slug" class="block text-xs font-medium text-slate-300 mb-1">ลิงก์ส่วนตัว (Slug) <span aria-hidden="true" class="text-rose-400">*</span></label>
-            <span id="a-slug-hint" class="block text-[11px] text-slate-400 mb-1">อังกฤษตัวเล็กหรือตัวเลข เช่น <code class="font-num text-slate-300">pluk</code>, <code class="font-num text-slate-300">mom</code></span>
+            <span id="a-slug-hint" class="block text-[11px] text-slate-400 mb-1">อังกฤษตัวเล็กหรือตัวเลข (สร้างให้อัตโนมัติได้)</span>
             <div class="slug-shell flex items-center bg-[#090c12] border border-slate-700/90 rounded-xl px-3 transition-colors">
               <span class="font-num text-xs text-slate-500 mr-1 select-none">?u=</span>
               <input id="a-slug" name="slug" type="text" required minlength="2" maxlength="32" pattern="[a-z0-9_-]{2,32}" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="auto" aria-describedby="a-slug-hint" data-error="a-slug-err" class="athlete-field-input w-full bg-transparent py-2 text-sm font-num text-cyan-300 border-0 !outline-none" />
